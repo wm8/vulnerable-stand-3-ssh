@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Shop</title>
+  <style>
+    :root {
+      --bg: #f5efe6;
+      --card: #fffaf3;
+      --text: #1f2937;
+      --accent: #d97706;
+      --muted: #6b7280;
+      --border: #ead8bf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #fff7ed 0, transparent 30%),
+        linear-gradient(135deg, #fdf6ec 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 3rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      margin: 12px 0;
+      font-weight: bold;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Hello Shop</h1>
+      <p>A tiny demo storefront. Products are visible, but buying is not implemented.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="tag">Featured</div>
+        <h2>Coffee Mug</h2>
+        <p>Ceramic mug for late-night debugging sessions.</p>
+        <div class="price">$9</div>
+        <button type="button">Buy</button>
+      </article>
+
+      <article class="card">
+        <div class="tag">New</div>
+        <h2>Sticker Pack</h2>
+        <p>Three retro stickers for your laptop lid.</p>
+        <div class="price">$5</div>
+        <button type="button">Buy</button>
+      </article>
+
+      <article class="card">
+        <div class="tag">Popular</div>
+        <h2>Notebook</h2>
+        <p>Plain paper notebook for ideas and incident notes.</p>
+        <div class="price">$12</div>
+        <button type="button">Buy</button>
+      </article>
+    </section>
+
+    <footer>
+      Hello Shop demo landing page.
+    </footer>
+  </div>
+</body>
+</html>

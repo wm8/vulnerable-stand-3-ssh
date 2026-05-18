@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: ctf-web
+    ports:
+      - "8005:80"
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+    restart: unless-stopped
+
+  ssh:
+    build:
+      context: ./ssh
+    container_name: ctf-ssh
+    ports:
+      - "2002:22"
+    restart: unless-stopped
